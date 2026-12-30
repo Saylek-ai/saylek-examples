@@ -75,12 +75,12 @@ The first reply can take longer while the model loads. Each example waits up to 
 
 ## Switch models without changing your code
 
-Suppose you use one model for day-to-day coding and want to try another. Your app can keep requesting `Coder` while you change the selection on Saylek.
+With one chat model, you can verify an alias through step 3. To see a switch, you need two different chat models available to your account. Your app keeps requesting `Coder` while you change the selection on Saylek.
 
 1. In [Models](https://saylek.com/models), choose **Add alias**. Pick an unused name such as **Coder** and select one chat model. If that name is already a model ID or alias, use another name throughout.
 2. Set the model in the same terminal. In Bash use `export SAYLEK_MODEL=Coder`. In PowerShell use `$env:SAYLEK_MODEL = "Coder"`.
-3. Run your example again. Note `served_model`, read from the `X-Saylek-Served-Model` response header. Bash retains URL encoding. This header identifies a model, not a computer. A missing header cannot confirm a switch.
-4. Edit the alias. Select a second, distinct model, clear the first and save. Wait a few seconds. Repeat the same command. Check that the serving ID changed.
+3. Run your example again. Check for a nonempty answer and the expected model in `served_model`, read from the `X-Saylek-Served-Model` response header. Bash retains URL encoding. This header identifies a model, not a computer. A missing header cannot confirm a switch.
+4. In **Models**, open your alias and choose **Edit models**. Select the second model, clear the first and save. Wait a few seconds. Repeat the same command. Check that you received an answer and `served_model` now identifies the second model.
 
 If you leave multiple models selected, any eligible one can answer. Selection order does not set priority. The alias belongs to your account. [See the API contract](https://saylek.com/docs/api-reference#model-ids-and-your-aliases).
 
