@@ -7,7 +7,7 @@ set -euo pipefail
 payload=$(jq -nc --arg model "$SAYLEK_MODEL" \
   '{model:$model,messages:[{role:"user",content:"What is a GPU? Answer in one sentence."}]}')
 result=$(printf 'Authorization: Bearer %s\n' "$SAYLEK_API_KEY" |
-  curl -q --silent --show-error --fail --max-time 60 --header @- \
+  curl -q --silent --show-error --fail --max-time 180 --header @- \
     --header 'Content-Type: application/json' --data "$payload" \
     --write-out '\n%{response_code}:%header{x-saylek-served-model}' \
     https://api.saylek.com/v1/chat/completions)

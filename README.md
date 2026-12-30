@@ -29,7 +29,7 @@ read -rp "Model ID: " SAYLEK_MODEL
 export SAYLEK_MODEL
 ```
 
-**PowerShell 7**
+**PowerShell 7.1+** · the hidden prompt requires a newer shell than Windows PowerShell 5.1
 
 ```powershell
 $env:SAYLEK_API_KEY = Read-Host "Saylek key" -MaskInput
@@ -46,6 +46,12 @@ Each sends the same public question, “What is a GPU? Answer in one sentence.�
 python3 first_reply.py
 ```
 
+On Windows with the Python launcher:
+
+```powershell
+py first_reply.py
+```
+
 **[Node.js 22+](first_reply.mjs)** · run in a terminal, never embed a key in a browser app
 
 ```bash
@@ -58,7 +64,7 @@ node first_reply.mjs
 bash first_reply.sh
 ```
 
-Look for a nonempty `answer`. A direct model request normally has no alias header, so `served_model` is null. Example output:
+The first reply can take longer while the model loads. Each example waits up to three minutes. Look for a nonempty `answer`. A direct model request normally has no alias header, so `served_model` is null. Example output:
 
 ```json
 {
@@ -93,7 +99,7 @@ The base URL is `https://api.saylek.com/v1`. These examples use Chat Completions
 
 ## Check the examples offline
 
-No key or model is required for this check. With Python 3.10+, Node.js 22+, Bash, curl 7.84+ and jq installed, run:
+No key or model is required for this check. On macOS, Linux or WSL2 with Python 3.10+, Node.js 22+, Bash, curl 7.84+ and jq installed, run:
 
 ```bash
 python3 verify.py

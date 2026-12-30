@@ -23,7 +23,7 @@ def ask(key, model):
         }).encode(),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
-    with urllib.request.build_opener(NoRedirect).open(request, timeout=60) as response:
+    with urllib.request.build_opener(NoRedirect).open(request, timeout=180) as response:
         answer = json.load(response)["choices"][0]["message"]["content"]
         served = response.headers.get("X-Saylek-Served-Model")
         if not isinstance(answer, str) or not answer.strip():

@@ -10,7 +10,7 @@ try {
   const response = await fetch("https://api.saylek.com/v1/chat/completions", {
     method: "POST",
     redirect: "error",
-    signal: AbortSignal.timeout(60_000),
+    signal: AbortSignal.timeout(180_000),
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model,
